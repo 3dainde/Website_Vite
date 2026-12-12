@@ -7,7 +7,7 @@ const DEVLOG = ALL_DEVLOG.filter((d) => !isPlaceholder(d.title));
 import NewsletterForm from '../components/NewsletterForm';
 
 export default function JeuxVideo() {
-  const { t } = useContext(LanguageContext);
+  const { t, lang } = useContext(LanguageContext);
   const g = t.gamesPage;
   const stages = g.stages.split('|');
 
@@ -38,11 +38,11 @@ export default function JeuxVideo() {
             <div className="game-feature-body">
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                 <span className="ai-tag ai-tag--warning">{g.inDev}</span>
-                <span className="ai-tag ai-tag--accent">{game.tags}</span>
+                <span className="ai-tag ai-tag--accent">{lang === 'en' && game.tagsEn ? game.tagsEn : game.tags}</span>
                 <span className="ai-tag">{game.platforms}</span>
               </div>
               <h3 id={`game-${game.id}`} className="game-title">{game.name}</h3>
-              <p style={{ color: 'var(--text-secondary)' }}>{game.pitch}</p>
+              <p style={{ color: 'var(--text-secondary)' }}>{lang === 'en' && game.pitchEn ? game.pitchEn : game.pitch}</p>
               <div>
                 <div className="ai-meta" style={{ color: 'var(--text-muted)', marginBottom: 10 }}>{g.progress}</div>
                 <ol className="progress">
@@ -74,8 +74,8 @@ export default function JeuxVideo() {
               <div className="ai-media" style={{ height: 200, backgroundImage: `url(${lab.image})` }} role="img" aria-label={lab.name} />
               <div style={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 6 }}>
                 <h3 className="ai-label" style={{ fontSize: 17 }}>{lab.name}</h3>
-                <div className="ai-meta" style={{ fontSize: 11 }}>{lab.tags}</div>
-                <p style={{ marginTop: 6, color: 'var(--text-secondary)', fontSize: 15 }}>{lab.desc}</p>
+                <div className="ai-meta" style={{ fontSize: 11 }}>{lang === 'en' && lab.tagsEn ? lab.tagsEn : lab.tags}</div>
+                <p style={{ marginTop: 6, color: 'var(--text-secondary)', fontSize: 15 }}>{lang === 'en' && lab.descEn ? lab.descEn : lab.desc}</p>
               </div>
             </article>
           ))}

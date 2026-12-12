@@ -1,4 +1,4 @@
-import React, { useContext, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { LanguageContext } from '../App';
 import { sendContactForm } from '../services/email.service';
 import { ArrowIcon, MailIcon } from '../components/Icons';
@@ -13,13 +13,19 @@ export default function Contact() {
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
   const startedAt = useRef(Date.now());
 
+  // Synchronise le sujet sélectionné lors d'un changement de langue FR/EN.
+  useEffect(() => {
+    setForm((prev) => (subjects.includes(prev.subject) ? prev : { ...prev, subject: subjects[0] }));
+  }, [c.subject1, c.subject2, c.subject3, c.subject4, c.subject5]);
+
   const update = (field) => (e) => setForm({ ...form, [field]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('sending');
+    const elapsedMs = Math.max(0, Date.now() - startedAt.current);
     try {
-      await sendContactForm({ ...form, startedAt: startedAt.current });
+      await sendContactForm({ ...form, elapsedMs, startedAt: startedAt.current });
       setStatus('success');
       setForm({ ...EMPTY, subject: subjects[0] });
       startedAt.current = Date.now();
@@ -73,11 +79,11 @@ export default function Contact() {
             <textarea className="ai-input" rows={6} required minLength={10} maxLength={5000} placeholder={c.messagePh} value={form.message} onChange={update('message')} />
           </label>
 
-          {/* Champ invisible : piège à robots */}
+          {/* Champ invisible : piège à robots (protégé contre l'autofill navigateur) */}
           <div className="ai-honeypot" aria-hidden="true">
             <label>
               Ne pas remplir
-              <input type="text" tabIndex={-1} autoComplete="off" value={form.honeypot} onChange={update('honeypot')} />
+              <input type="text" name="website_hp" tabIndex={-1} autoComplete="new-password" value={form.honeypot} onChange={update('honeypot')} />
             </label>
           </div>
 

@@ -18,6 +18,10 @@ export interface Product {
   longDesc: string;
   longDescEn: string;
   price: number;
+  /** Produit gratuit disponible immédiatement (affiche « FREE » au lieu de « TBD »). */
+  isFree?: boolean;
+  /** Badge principal affiché sur la carte boutique (ex. 'BLENDER', 'UE5'). */
+  badge?: string;
   type: 'template' | 'asset' | 'formation';
   category: ProductCategory; // Nouvelle propriété
   tags: string[]; // Tags pour recherche avancée
@@ -30,45 +34,62 @@ export interface Product {
   featuresTbd?: boolean;
   downloadSize: string;
   compatibility: string[];
+  /** Liens externes (Blender Extensions, GitHub, téléchargement direct, Ko-fi). */
+  blenderUrl?: string;
+  githubUrl?: string;
+  downloadUrl?: string;
+  downloadUrlLegacy?: string;
+  kofiUrl?: string;
+  license?: string;
+  version?: string;
   demoUrl?: string;
   videoUrl?: string;
 }
 
 export const PRODUCTS: Product[] = [
   {
-    id: 'template-wingsuit-ue5',
-    title: 'Système Wingsuit Complet UE5',
-    titleEn: 'Complete Wingsuit System UE5',
-    shortDesc: 'Système de wingsuit réaliste avec physique avancée',
-    shortDescEn: 'Realistic wingsuit system with advanced physics',
-    longDesc: 'Système complet de wingsuit pour Unreal Engine 5 avec physique réaliste, animations fluides, système de boost, contrôle précis et effets visuels immersifs. Prêt à intégrer dans vos projets.',
-    longDescEn: 'Complete wingsuit system for Unreal Engine 5 with realistic physics, smooth animations, boost system, precise controls and immersive visual effects. Ready to integrate into your projects.',
-    price: 79.99,
+    id: 'addon-refviews-switcher',
+    title: 'RefViews Switcher',
+    titleEn: 'RefViews Switcher',
+    shortDesc: 'Images de référence automatiques qui suivent vos vues Numpad dans Blender',
+    shortDescEn: 'Reference images that automatically follow your numpad views in Blender',
+    longDesc:
+      "RefViews Switcher affiche automatiquement la bonne image de référence selon la vue orthographique active dans Blender (Face, Dos, Droite, Gauche, Dessus, Dessous). Plus besoin de masquer et réafficher manuellement vos plans de référence pendant la modélisation. Libre, léger, natif (sans timers ni opérateurs modaux) et traduit en 14 langues.",
+    longDescEn:
+      'RefViews Switcher automatically displays the matching reference image for your active orthographic numpad view in Blender (Front, Back, Right, Left, Top, Bottom). Orbit freely and references hide automatically. Lightweight, native (no timers or modal operators), open source under GPL-3.0, and available in 14 languages.',
+    price: 0,
+    isFree: true,
+    badge: 'BLENDER',
     type: 'template',
-    category: 'game',
-    tags: ['wingsuit', 'physique', 'vol', 'action', 'sport'],
-    image: '/images/products/wingsuit.svg',
-    cover: '/images/site/wingsuit.webp',
+    category: 'plugin',
+    tags: ['blender', 'addon', 'extension', 'reference', 'modeling', 'numpad', 'free'],
+    image: '/images/products/refviews-switcher.webp',
+    cover: '/images/products/refviews-switcher.webp',
     features: [
-      'Physique semi-réaliste ou arcade',
-      'Système de boost et contrôle avancé',
-      '5+ animations mocap incluses',
-      'Effets visuels (trails, vent, vitesse)',
-      'Documentation complète + vidéos tutoriels',
-      'Support technique 6 mois'
+      'Bascule automatique par vue Numpad (1/3/7 + Ctrl), compatible Quad View',
+      'Curseur global d’opacité, taille, distance, profondeur et verrouillage',
+      'Mode Perspective optionnel + copie locale ou pack .blend des références',
+      '14 langues intégrées (FR, EN, ES, DE, JA, ZH…) suivant Blender',
+      '100 % natif : aucun timer, aucun opérateur modal, aucun conflit de raccourcis',
+      'Gratuit & Open Source (Licence GPL-3.0-or-later) — v1.5.0',
     ],
     featuresEn: [
-      'Semi-realistic or arcade physics',
-      'Boost system and advanced controls',
-      '5+ mocap animations included',
-      'Visual effects (trails, wind, speed)',
-      'Complete documentation + video tutorials',
-      '6 months technical support'
+      'Automatic switching per numpad orthographic view (Quad View supported)',
+      'Global opacity, size, distance, depth (Behind/Default/In Front) & lock controls',
+      'Optional Perspective toggle + automatic local copy or .blend packing',
+      '14 built-in languages following Blender or set in preferences',
+      '100% native display options: no timers, no modal operators, no keymap overrides',
+      'Free & Open Source (GPL-3.0-or-later) — v1.5.0',
     ],
-    downloadSize: '2.3 GB',
-    compatibility: ['Unreal Engine 5.3+', 'Windows', 'Mac'],
-    demoUrl: 'https://demo.authinteractive.com/wingsuit',
-    videoUrl: 'https://youtube.com/watch?v=demo'
+    downloadSize: '< 1 MB (.zip)',
+    compatibility: ['Blender 4.2+', 'Blender 4.0 / 4.1', 'Windows / macOS / Linux'],
+    blenderUrl: 'https://extensions.blender.org/approval-queue/refviews-switcher/',
+    githubUrl: 'https://github.com/3dainde/RefViews-Switcher',
+    downloadUrl: 'https://github.com/3dainde/RefViews-Switcher/raw/main/releases/RefViews_Switcher-1.5.0-Blender4.2plus.zip',
+    downloadUrlLegacy: 'https://github.com/3dainde/RefViews-Switcher/raw/main/releases/RefViews_Switcher-1.5.0-Blender4.0-4.1.zip',
+    kofiUrl: 'https://ko-fi.com/authinteractive',
+    license: 'GPL-3.0-or-later',
+    version: '1.5.0',
   },
   {
     id: 'formation-blueprint-master',
@@ -177,10 +198,12 @@ export const PRODUCTS: Product[] = [
     longDesc: 'Système d\'inventaire professionnel avec drag & drop, système de craft, équipement, stats, sauvegarde cloud, UI customizable. Compatible multijoueur.',
     longDescEn: 'Professional inventory system with drag & drop, crafting, equipment, stats, cloud save, customizable UI. Multiplayer compatible.',
     price: 59.99,
+    badge: 'UE5',
     type: 'template',
     category: 'plugin',
     tags: ['inventaire', 'ui', 'craft', 'rpg', 'système'],
     image: '/images/products/inventory.svg',
+    cover: '/images/site/ue5-systems.webp',
     features: [
       'Drag & drop fluide',
       'Système de craft avancé',

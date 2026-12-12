@@ -113,15 +113,27 @@ async function handleContact(request: Request, env: Env, cors: Record<string, st
   const subject = oneLine(clean(data.subject, 120)) || 'Contact';
   const message = clean(data.message, 5000);
   const honeypot = clean(data.honeypot, 200);
+  const elapsedMs = typeof data.elapsedMs === 'number' && Number.isFinite(data.elapsedMs) ? data.elapsedMs : null;
   const startedAt = Number(data.startedAt) || 0;
 
   if (!name || !email || message.length < 10) return json({ error: 'Tous les champs sont requis' }, 400, cors);
   if (!EMAIL_RE.test(email)) return json({ error: 'Adresse e-mail invalide' }, 400, cors);
 
   // Robots : on répond "succès" sans rien envoyer, pour ne pas leur révéler le filtre.
-  const tooFast = startedAt > 0 && Date.now() - startedAt < MIN_FILL_MS;
+  // On privilégie elapsedMs (durée mesurée côté client) pour éviter tout faux positif
+  // lorsque l'horloge du PC du visiteur est en avance sur l'horloge UTC de Cloudflare.
+  const serverDelta = startedAt > 0 ? Date.now() - startedAt : null;
+  const tooFast =
+    elapsedMs !== null
+      ? elapsedMs < MIN_FILL_MS
+      : serverDelta !== null && serverDelta >= 0 && serverDelta < MIN_FILL_MS;
   if (honeypot || tooFast || looksLikeSpam(`${name} ${message}`)) {
     return json({ success: true }, 200, cors);
+  }
+
+  if (!env.BREVO_API_KEY) {
+    console.error('BREVO_API_KEY manquant dans les secrets Cloudflare Worker');
+    return json({ error: 'Configuration e-mail serveur incomplète' }, 502, cors);
   }
 
   const safeMessage = escapeHtml(message).replace(/\n/g, '<br>');

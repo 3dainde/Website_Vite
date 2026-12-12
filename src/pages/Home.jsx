@@ -8,7 +8,7 @@ import HeroCube from '../components/HeroCube';
 const PROJECTS = [...LABS, ...GAMES];
 
 export default function Home() {
-  const { t } = useContext(LanguageContext);
+  const { t, lang } = useContext(LanguageContext);
   const h = t.home;
   const heroRef = useRef(null);
 
@@ -89,7 +89,7 @@ export default function Home() {
               <div className="project-card-body">
                 <div style={{ minWidth: 0 }}>
                   <div className="ai-label" style={{ fontSize: 15 }}>{p.name}</div>
-                  <div className="ai-meta" style={{ fontSize: 11 }}>{p.tags}</div>
+                  <div className="ai-meta" style={{ fontSize: 11 }}>{lang === 'en' && p.tagsEn ? p.tagsEn : p.tags}</div>
                 </div>
                 <span style={{ color: 'var(--accent)', flex: 'none' }}>
                   <ArrowIcon />
@@ -106,27 +106,39 @@ export default function Home() {
         </div>
         <div className="ai-grid home-grid home-grid--shop">
           <Link
-            to="/boutique/musiques"
+            to="/boutique/templates"
             className="ai-card shop-door"
-            style={{ backgroundImage: 'linear-gradient(90deg, #060B12 0%, #060B12 42%, rgba(6,11,18,0.55) 70%, rgba(6,11,18,0.2) 100%), url(/images/site/cristal-cubes.webp)' }}
+            style={{ backgroundImage: 'linear-gradient(90deg, #060B12 0%, #060B12 40%, rgba(6,11,18,0.68) 72%, rgba(6,11,18,0.28) 100%), url(/images/products/refviews-switcher-closeup.webp)' }}
           >
-            <span className="ai-meta">{h.musicKicker}</span>
-            <span className="shop-door-title">{h.musicTitle}</span>
-            <span style={{ maxWidth: 380, color: 'var(--text-secondary)', fontSize: 15 }}>{h.musicDesc}</span>
+            <span className="ai-meta">{h.blenderKicker}</span>
+            <span className="shop-door-title">{h.blenderTitle}</span>
+            <span style={{ maxWidth: 340, color: 'var(--text-secondary)', fontSize: 15 }}>{h.blenderDesc}</span>
             <span className="ai-link-arrow" style={{ paddingBottom: 0 }}>
-              {h.musicCta} <ArrowIcon size={16} />
+              {h.blenderCta} <ArrowIcon size={16} />
             </span>
           </Link>
           <Link
             to="/boutique/templates"
             className="ai-card shop-door"
-            style={{ backgroundImage: 'linear-gradient(90deg, #060B12 0%, #060B12 42%, rgba(6,11,18,0.55) 70%, rgba(6,11,18,0.2) 100%), url(/images/site/wingsuit.webp)' }}
+            style={{ backgroundImage: 'linear-gradient(90deg, #060B12 0%, #060B12 40%, rgba(6,11,18,0.62) 72%, rgba(6,11,18,0.22) 100%), url(/images/site/ue5-systems.webp)' }}
           >
             <span className="ai-meta">{h.tplKicker}</span>
             <span className="shop-door-title">{h.tplTitle}</span>
-            <span style={{ maxWidth: 380, color: 'var(--text-secondary)', fontSize: 15 }}>{h.tplDesc}</span>
+            <span style={{ maxWidth: 340, color: 'var(--text-secondary)', fontSize: 15 }}>{h.tplDesc}</span>
             <span className="ai-link-arrow" style={{ paddingBottom: 0 }}>
               {h.tplCta} <ArrowIcon size={16} />
+            </span>
+          </Link>
+          <Link
+            to="/boutique/musiques"
+            className="ai-card shop-door"
+            style={{ backgroundImage: 'linear-gradient(90deg, #060B12 0%, #060B12 40%, rgba(6,11,18,0.58) 72%, rgba(6,11,18,0.22) 100%), url(/images/site/cristal-cubes.webp)' }}
+          >
+            <span className="ai-meta">{h.musicKicker}</span>
+            <span className="shop-door-title">{h.musicTitle}</span>
+            <span style={{ maxWidth: 340, color: 'var(--text-secondary)', fontSize: 15 }}>{h.musicDesc}</span>
+            <span className="ai-link-arrow" style={{ paddingBottom: 0 }}>
+              {h.musicCta} <ArrowIcon size={16} />
             </span>
           </Link>
         </div>

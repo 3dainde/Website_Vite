@@ -147,6 +147,9 @@ function Footer({ t }) {
             <a href="https://twitter.com/AuthInteractive" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
               <img src="/icons/twitter.svg" alt="" className="social-icon" />
             </a>
+            <a href="https://ko-fi.com/authinteractive" target="_blank" rel="noopener noreferrer" aria-label="Ko-fi" title="Soutenir sur Ko-fi">
+              <img src="/icons/kofi.svg" alt="" className="social-icon" />
+            </a>
           </div>
         </div>
       </div>
@@ -185,7 +188,7 @@ function App() {
               {/* Pages publiques */}
               <Route path="/" element={<Home />} />
               <Route path="/jeux" element={<JeuxVideo />} />
-              <Route path="/boutique" element={<Navigate to="/boutique/musiques" replace />} />
+              <Route path="/boutique" element={<Navigate to="/boutique/templates" replace />} />
               <Route path="/boutique/:section" element={<Boutique />} />
               <Route path="/produits" element={<Navigate to="/boutique/templates" replace />} />
               <Route path="/produit/:id" element={<ProductDetail />} />

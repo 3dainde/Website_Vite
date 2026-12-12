@@ -7,7 +7,7 @@ import { PRODUCTS, PRICES_TBD } from '../data/productsData';
 import { MUSIC, isPlaceholder } from '../data/siteData';
 import { CloseIcon, PauseIcon, PlayIcon, ShieldIcon } from '../components/Icons';
 
-const SECTIONS = ['musiques', 'templates'];
+const SECTIONS = ['templates', 'musiques'];
 const TEMPLATES = PRODUCTS.filter((p) => p.type === 'template');
 const WAVE = [40, 65, 50, 80, 95, 70, 55, 85, 100, 75, 60, 45, 70, 90, 65, 50, 80, 60, 40, 55, 75, 50, 35, 45, 60, 80, 50, 30];
 
@@ -18,6 +18,15 @@ export function Tbd({ style, className = '' }) {
   return (
     <span className={`price-tag price-tbd ${className}`} style={style} title="To be determined">
       TBD
+    </span>
+  );
+}
+
+/** « FREE » en vert néon pour les addons / outils gratuits. */
+export function FreeTag({ style, className = '' }) {
+  return (
+    <span className={`price-tag price-free ${className}`} style={style} title="Gratuit / Open Source">
+      FREE
     </span>
   );
 }
@@ -133,8 +142,10 @@ function TemplatesSection({ t, lang, cart, addToCart }) {
               role="img"
               aria-label={title}
             >
-              <span className="ai-tag ai-tag--accent" style={{ background: 'rgba(4,7,12,0.85)', fontSize: 11 }}>UE5</span>
-              <span className="ai-tag" style={{ background: 'rgba(4,7,12,0.85)', fontSize: 11 }}>{p.compatibility[0].replace('Unreal Engine', 'UE')}</span>
+              <span className={`ai-tag ${p.badge === 'BLENDER' ? 'ai-tag--blender' : 'ai-tag--accent'}`} style={{ background: 'rgba(4,7,12,0.88)', fontSize: 11 }}>
+                {p.badge || 'UE5'}
+              </span>
+              <span className="ai-tag" style={{ background: 'rgba(4,7,12,0.88)', fontSize: 11 }}>{p.compatibility[0].replace('Unreal Engine', 'UE')}</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12, padding: 22, flex: 1 }}>
               <h2 className="ai-label" style={{ fontSize: 20, letterSpacing: '0.1em' }}>{title}</h2>
@@ -149,17 +160,46 @@ function TemplatesSection({ t, lang, cart, addToCart }) {
                 </ul>
               )}
               <div style={{ marginTop: 'auto', paddingTop: 14, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-                {PRICES_TBD ? <Tbd style={{ fontSize: 20 }} /> : <span className="price-tag" style={{ fontSize: 20 }}>{eur(p.price)}</span>}
-                <div style={{ display: 'flex', gap: 10 }}>
+                {p.isFree ? (
+                  <FreeTag style={{ fontSize: 20 }} />
+                ) : PRICES_TBD ? (
+                  <Tbd style={{ fontSize: 20 }} />
+                ) : (
+                  <span className="price-tag" style={{ fontSize: 20 }}>{eur(p.price)}</span>
+                )}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                   <Link to={`/produit/${p.id}`} className="ai-btn ai-btn--small">{t.details}</Link>
-                  <AddButton
-                    t={t}
-                    inCart={inCart}
-                    disabled={PRICES_TBD}
-                    onAdd={() => addToCart({ id: p.id, title, price: p.price, image: p.image, type: p.type })}
-                  />
+                  {p.blenderUrl ? (
+                    <a
+                      href={p.blenderUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ai-btn ai-btn--small ai-btn--primary"
+                    >
+                      {t.blenderExt} ↗
+                    </a>
+                  ) : (
+                    <AddButton
+                      t={t}
+                      inCart={inCart}
+                      disabled={PRICES_TBD}
+                      onAdd={() => addToCart({ id: p.id, title, price: p.price, image: p.image, type: p.type })}
+                    />
+                  )}
                 </div>
               </div>
+              {p.githubUrl && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 18px', paddingTop: 6, borderTop: '1px solid var(--border-muted)', fontSize: 12 }}>
+                  <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="ai-meta" style={{ fontSize: 11 }}>
+                    {t.github} ↗
+                  </a>
+                  {p.downloadUrl && (
+                    <a href={p.downloadUrl} target="_blank" rel="noopener noreferrer" className="ai-meta" style={{ fontSize: 11, color: 'var(--success)' }}>
+                      {t.download} (.zip) ↓
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </article>
         );
@@ -211,11 +251,11 @@ export default function Boutique() {
   const { cart, addToCart } = useCart();
   const s = t.shop;
 
-  if (!SECTIONS.includes(section)) return <Navigate to="/boutique/musiques" replace />;
+  if (!SECTIONS.includes(section)) return <Navigate to="/boutique/templates" replace />;
 
   const tabs = [
-    { slug: 'musiques', label: s.music, count: MUSIC.length },
     { slug: 'templates', label: s.templates, count: TEMPLATES.length },
+    { slug: 'musiques', label: s.music, count: MUSIC.length },
   ];
 
   return (

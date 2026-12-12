@@ -10,18 +10,22 @@ export interface Game {
   id: string;
   name: string;
   tags: string;
+  tagsEn?: string;
   image: string;
   stage: GameStage;
   platforms: string;
   pitch: string;
+  pitchEn?: string;
 }
 
 export interface Lab {
   id: string;
   name: string;
   tags: string;
+  tagsEn?: string;
   image: string;
   desc: string;
+  descEn?: string;
 }
 
 export interface DevlogEntry {
@@ -60,21 +64,27 @@ export const GAMES: Game[] = [
     id: 'focus',
     name: 'FOCUS',
     tags: 'PUZZLE 3D',
+    tagsEn: '3D PUZZLE',
     image: '/images/site/cristal-cubes.webp',
     stage: 1,
     platforms: 'PC',
     pitch:
       "Un puzzle 3D inspiré des films Cube et Hypercube : enfermé dans une structure de salles cubiques qui se déplacent, vous devez lire les indices, éviter les pièges et trouver la sortie. Construit sur notre Cube System.",
+    pitchEn:
+      'A 3D puzzle game inspired by Cube and Hypercube: trapped inside a shifting structure of cubic rooms, read the clues, avoid traps, and find the way out. Built on our Cube System.',
   },
   {
-    id: 'wingsuit-challenge',
-    name: 'WINGSUIT CHALLENGE',
-    tags: 'JEU / PHYSIQUE',
-    image: '/images/site/wingsuit.webp',
-    stage: 1,
+    id: 'deeper',
+    name: 'DEEPER',
+    tags: 'CO-OP / ABYSSES',
+    tagsEn: 'CO-OP / ABYSS',
+    image: '/images/site/deeper.webp',
+    stage: 0,
     platforms: 'PC',
     pitch:
-      'Des descentes en wingsuit à travers des paysages de montagne, avec une physique de vol réaliste.',
+      "Une expérience coopérative au fond de l'océan. Plongez ensemble dans les abysses, là où la lumière ne porte plus, et découvrez ce qui se cache sous la surface.",
+    pitchEn:
+      'A co-op experience at the bottom of the ocean. Dive together into the abyss, where light no longer reaches, and uncover what lies beneath.',
   },
 ];
 
@@ -83,8 +93,10 @@ export const LABS: Lab[] = [
     id: 'cube-system',
     name: 'CUBE SYSTEM',
     tags: 'GAMEPLAY / MULTI',
+    tagsEn: 'GAMEPLAY / MULTI',
     image: '/images/site/cristal-cubes.webp',
     desc: 'Système de salles cubiques mobiles, cœur du gameplay de FOCUS.',
+    descEn: 'Shifting cubic room architecture, the core gameplay engine behind FOCUS.',
   },
 ];
 

@@ -3,7 +3,7 @@ import { MUSIC } from '../data/siteData';
 
 const MusicPlayerContext = createContext(null);
 
-export const DEFAULT_VOLUME = 0.30; // Cible de fade in : 30%
+export const DEFAULT_VOLUME = 0.15; // Cible de fade in : 15%
 
 // Évènements qui comptent comme une « première interaction » pour lever le blocage d'autoplay.
 const GESTURE_EVENTS = ['pointerdown', 'pointerup', 'click', 'keydown', 'touchend'];
@@ -129,9 +129,12 @@ export function MusicPlayerProvider({ children }) {
       if (audio.ended) {
         audio.currentTime = 0;
       }
-      playIndex(indexRef.current);
+      const needsVolume = audio.volume === 0 && !muted;
+      playIndex(indexRef.current).then((ok) => {
+        if (ok && needsVolume) startFadeIn(DEFAULT_VOLUME, 1200);
+      });
     }
-  }, [playIndex]);
+  }, [playIndex, muted, startFadeIn]);
 
   /** Lecture / pause d'un titre précis (boutons de la Boutique). */
   const toggleTrack = useCallback(
@@ -149,9 +152,12 @@ export function MusicPlayerProvider({ children }) {
         return;
       }
       userPausedRef.current = false;
-      playIndex(i);
+      const needsVolume = audio && audio.volume === 0 && !muted;
+      playIndex(i).then((ok) => {
+        if (ok && needsVolume) startFadeIn(DEFAULT_VOLUME, 1200);
+      });
     },
-    [tracks, playIndex]
+    [tracks, playIndex, muted, startFadeIn]
   );
 
   const setVolume = useCallback((v) => {
@@ -171,7 +177,7 @@ export function MusicPlayerProvider({ children }) {
     if (audioRef.current) audioRef.current.muted = muted;
   }, [muted]);
 
-  // Autoplay au bout de 3 secondes avec fade-in de 0 à 30 %.
+  // Autoplay avec fade-in de 0 à 15 %.
   // Si le navigateur bloque l'autoplay, le premier geste du visiteur prend le relais avec le même fade-in.
   useEffect(() => {
     const audio = audioRef.current;
@@ -190,7 +196,7 @@ export function MusicPlayerProvider({ children }) {
       setVolumeState(0);
       const ok = await playIndex(0);
       if (ok) {
-        startFadeIn(DEFAULT_VOLUME, 2500); // Fade in doux de 0 à 30% sur 2.5s
+        startFadeIn(DEFAULT_VOLUME, 2500); // Fade in doux de 0 à 15% sur 2.5s
         detach();
         return true;
       }
@@ -203,7 +209,7 @@ export function MusicPlayerProvider({ children }) {
       attemptPlayWithFadeIn();
     }
 
-    // Lancement immédiat dès l'ouverture ou le rechargement avec fade in de 0 à 30%
+    // Lancement immédiat dès l'ouverture ou le rechargement avec fade in de 0 à 15%
     attemptPlayWithFadeIn().then((ok) => {
       if (!ok) {
         // Bloqué par la politique du navigateur : on écoute le premier geste du visiteur

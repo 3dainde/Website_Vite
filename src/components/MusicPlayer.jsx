@@ -98,7 +98,7 @@ export default function MusicPlayer() {
       {/* 5. Spectre audio animé */}
       <Bars />
 
-      {/* 6. Volume à 42% */}
+      {/* 6. Volume par défaut à 15% */}
       <div className="mp-volume-block">
         <button
           type="button"

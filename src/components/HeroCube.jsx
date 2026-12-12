@@ -15,9 +15,9 @@ for (let x = -1; x <= 1; x += 1) {
 
 const FACES = ['front', 'back', 'right', 'left', 'top', 'bottom'];
 
-function Cube({ style }) {
+function Cube({ style, className = 'hc-cube' }) {
   return (
-    <div className="hc-cube" style={style}>
+    <div className={className} style={style}>
       {FACES.map((f) => (
         <span key={f} className={`hc-face hc-face--${f}`} />
       ))}
@@ -59,8 +59,11 @@ export default function HeroCube({ label }) {
     >
       <div className="hc-glow" aria-hidden="true" />
       <div className="hc-world" aria-hidden="true">
+        <div className="hc-orbit hc-orbit--a" />
+        <div className="hc-orbit hc-orbit--b" />
         <div className="hc-spin">
           <div className="hc-cluster">
+            <Cube className="hc-core" />
             {POSITIONS.map(([x, y, z]) => (
               <Cube key={`${x}${y}${z}`} style={{ '--x': x, '--y': y, '--z': z }} />
             ))}

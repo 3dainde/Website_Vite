@@ -459,6 +459,12 @@ a.ai-card:hover {
   color: var(--warning);
 }
 
+.ai-tag--blender {
+  border-color: rgba(234, 118, 0, 0.72);
+  color: #ff9c38;
+  box-shadow: 0 0 12px rgba(234, 118, 0, 0.18);
+}
+
 .ai-label {
   font-family: var(--font-label);
   font-weight: 700;
@@ -696,7 +702,15 @@ textarea.ai-input {
 }
 
 .home-grid--shop {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+}
+
+.project-card {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
 }
 
 .project-card .ai-media {
@@ -718,6 +732,11 @@ textarea.ai-input {
   gap: 10px;
   background-size: cover;
   background-position: center;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.shop-door:hover {
+  transform: translateY(-3px);
 }
 
 .shop-door-title {
@@ -1025,6 +1044,14 @@ textarea.ai-input {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-shadow: 0 0 6px rgba(255, 176, 46, 0.75), 0 0 18px rgba(255, 140, 0, 0.45);
+}
+
+/* « FREE » : addon / outil gratuit, en vert néon */
+.price-free {
+  color: var(--success);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 8px rgba(61, 242, 160, 0.65), 0 0 20px rgba(61, 242, 160, 0.3);
 }
 
 /* ---------- Contact ---------- */

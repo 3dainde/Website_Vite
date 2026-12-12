@@ -11,15 +11,15 @@ export default function ProductDetail() {
   const navigate = useNavigate();
   const { lang } = useContext(LanguageContext);
   const { addToCart } = useCart();
-  
+
   const product = getProductById(id || '');
 
   if (!product) {
     return (
       <div className="page-container" style={{ textAlign: 'center', padding: '4rem 1rem' }}>
         <h2>{lang === 'en' ? 'Product not found' : 'Produit introuvable'}</h2>
-        <button onClick={() => navigate('/produits')} className="btn" style={{ marginTop: '2rem' }}>
-          {lang === 'en' ? 'Back to products' : 'Retour aux produits'}
+        <button onClick={() => navigate('/boutique/templates')} className="ai-btn ai-btn--primary" style={{ marginTop: '2rem', alignSelf: 'center' }}>
+          {lang === 'en' ? 'Back to shop' : 'Retour à la boutique'}
         </button>
       </div>
     );
@@ -35,184 +35,222 @@ export default function ProductDetail() {
       title: title,
       price: product.price,
       image: product.image,
-      type: product.type
+      type: product.type,
     });
-    alert(lang === 'en' ? 'Added to cart!' : 'Ajouté au panier!');
+    alert(lang === 'en' ? 'Added to cart!' : 'Ajouté au panier !');
   };
 
-  const typeLabels = {
-    template: { fr: 'Template', en: 'Template' },
-    asset: { fr: 'Asset 3D', en: '3D Asset' },
-    formation: { fr: 'Formation', en: 'Training' }
-  };
+  const badgeLabel =
+    product.badge === 'BLENDER'
+      ? lang === 'en'
+        ? 'Blender Add-on'
+        : 'Addon Blender'
+      : product.type === 'template'
+        ? 'Template UE5'
+        : product.type === 'asset'
+          ? lang === 'en'
+            ? '3D Asset'
+            : 'Asset 3D'
+          : lang === 'en'
+            ? 'Training'
+            : 'Formation';
 
   return (
     <div className="page-container">
-      <button onClick={() => navigate('/produits')} className="nav-link" style={{ marginBottom: '2rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'none', border: 'none', fontSize: '1rem', cursor: 'pointer' }}>
-        ← {lang === 'en' ? 'Back to products' : 'Retour aux produits'}
+      <button
+        onClick={() => navigate('/boutique/templates')}
+        className="ai-link-arrow"
+        style={{ background: 'none', border: 'none', color: 'var(--accent)', cursor: 'pointer', alignSelf: 'flex-start', padding: 0 }}
+      >
+        ← {lang === 'en' ? 'Back to shop' : 'Retour à la boutique'}
       </button>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '300px 1fr', gap: '3rem', marginBottom: '3rem', alignItems: 'start' }}>
-        <div style={{
-          background: 'rgba(42, 42, 62, 0.6)',
-          border: '1px solid var(--border)',
-          borderRadius: '16px',
-          padding: '1.5rem',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '1.5rem'
-        }}>
-          <div style={{ 
-            display: 'inline-block',
-            padding: '0.4rem 0.8rem',
-            background: 'rgba(0, 150, 255, 0.2)',
-            color: 'var(--primary)',
-            borderRadius: '20px',
-            fontSize: '0.85rem',
-            fontWeight: 600,
-            alignSelf: 'flex-start'
-          }}>
-            {typeLabels[product.type][lang as 'fr' | 'en']}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2.5rem', alignItems: 'start' }}>
+        <div className="ai-card" style={{ padding: '1.5rem', gap: '1.25rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <span className={`ai-tag ${product.badge === 'BLENDER' ? 'ai-tag--blender' : 'ai-tag--accent'}`}>
+              {badgeLabel}
+            </span>
+            {product.version && <span className="ai-tag">v{product.version}</span>}
+            {product.license && <span className="ai-tag">{product.license}</span>}
           </div>
 
-          <div style={{ 
-            width: '100%', 
-            height: '240px', 
-            background: 'linear-gradient(135deg, rgba(0, 150, 255, 0.1), rgba(0, 212, 255, 0.05))',
-            borderRadius: '12px',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            border: '1px solid var(--border)',
-            padding: '1rem'
-          }}>
-            <img 
-              src={product.image} 
+          <div
+            style={{
+              width: '100%',
+              aspectRatio: '16 / 10',
+              background: 'var(--bg-tertiary)',
+              border: '1px solid var(--border)',
+              overflow: 'hidden',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <img
+              src={product.cover || product.image}
               alt={title}
               style={{
-                width: '128px',
-                height: '128px',
-                objectFit: 'contain',
-                marginBottom: '1rem'
+                width: '100%',
+                height: '100%',
+                objectFit: product.cover ? 'cover' : 'contain',
+                padding: product.cover ? 0 : '1.5rem',
               }}
             />
-            <div style={{
-              fontSize: '0.85rem',
-              color: 'var(--text-secondary)',
-              textAlign: 'center'
-            }}>
-              {lang === 'en' ? 'Product preview' : 'Aperçu produit'}
-            </div>
           </div>
 
-          <div style={{ 
-            fontSize: '2.5rem', 
-            fontWeight: 700, 
-            color: 'var(--primary)',
-            marginTop: 'auto'
-          }}>
-            {PRICES_TBD ? <span className="price-tbd" title="To be determined">TBD</span> : `${product.price.toFixed(2)} €`}
+          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 'auto' }}>
+            <span className="ai-meta" style={{ color: 'var(--text-muted)' }}>
+              {lang === 'en' ? 'Price' : 'Tarif'}
+            </span>
+            <div style={{ fontSize: '2rem', fontWeight: 700 }}>
+              {product.isFree ? (
+                <span className="price-tag price-free" style={{ fontSize: '2rem' }}>FREE</span>
+              ) : PRICES_TBD ? (
+                <span className="price-tag price-tbd" style={{ fontSize: '2rem' }} title="To be determined">TBD</span>
+              ) : (
+                <span className="price-tag" style={{ fontSize: '2rem' }}>{product.price.toFixed(2).replace('.', ',')} €</span>
+              )}
+            </div>
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
           <h1 style={{ marginBottom: 0 }}>{title}</h1>
 
-          <p style={{ 
-            fontSize: '1.1rem', 
-            color: 'var(--text-secondary)',
-            lineHeight: 1.7,
-            margin: 0
-          }}>
+          <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', lineHeight: 1.75, margin: 0 }}>
             {longDesc}
           </p>
 
-          <button 
-            onClick={handleAddToCart}
-            disabled={PRICES_TBD}
-            className="cta-button" 
-            style={{ 
-              width: '100%', 
-              fontSize: '1.2rem',
-              padding: '1rem 2rem',
-              marginTop: 'auto'
-            }}
-          >
-            {PRICES_TBD
-              ? (lang === 'en' ? 'Coming soon' : 'Bientôt en vente')
-              : `🛒 ${lang === 'en' ? 'Add to Cart' : 'Ajouter au panier'}`}
-          </button>
+          {product.isFree ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginTop: '0.5rem' }}>
+              {product.blenderUrl && (
+                <a
+                  href={product.blenderUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ai-btn ai-btn--primary"
+                  style={{ width: '100%' }}
+                >
+                  {lang === 'en' ? 'View on Blender Extensions ↗' : 'Voir sur Blender Extensions ↗'}
+                </a>
+              )}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem' }}>
+                {product.downloadUrl && (
+                  <a
+                    href={product.downloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ai-btn"
+                  >
+                    {lang === 'en' ? 'Download Blender 4.2+ (.zip)' : 'Télécharger Blender 4.2+ (.zip)'}
+                  </a>
+                )}
+                {product.downloadUrlLegacy && (
+                  <a
+                    href={product.downloadUrlLegacy}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ai-btn"
+                  >
+                    {lang === 'en' ? 'Download Blender 4.0–4.1 (.zip)' : 'Télécharger Blender 4.0–4.1 (.zip)'}
+                  </a>
+                )}
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+                {product.githubUrl && (
+                  <a
+                    href={product.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ai-btn ai-btn--small"
+                    style={{ flex: '1 1 160px' }}
+                  >
+                    GitHub ↗
+                  </a>
+                )}
+                {product.kofiUrl && (
+                  <a
+                    href={product.kofiUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ai-btn ai-btn--small"
+                    style={{ flex: '1 1 160px' }}
+                  >
+                    {lang === 'en' ? 'Support on Ko-fi ↗' : 'Soutenir sur Ko-fi ↗'}
+                  </a>
+                )}
+              </div>
+            </div>
+          ) : (
+            <>
+              <button
+                onClick={handleAddToCart}
+                disabled={PRICES_TBD}
+                className="ai-btn ai-btn--primary"
+                style={{ width: '100%', marginTop: '0.5rem' }}
+              >
+                {PRICES_TBD
+                  ? lang === 'en'
+                    ? 'Coming soon'
+                    : 'Bientôt en vente'
+                  : lang === 'en'
+                    ? 'Add to Cart'
+                    : 'Ajouter au panier'}
+              </button>
 
-          <div style={{ 
-            fontSize: '0.9rem', 
-            color: 'var(--text-secondary)',
-            textAlign: 'center'
-          }}>
-            {lang === 'en' ? 'Secure payment via Stripe' : 'Paiement sécurisé via Stripe'}
-          </div>
+              <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', textAlign: 'center' }}>
+                {lang === 'en' ? 'Secure payment via Stripe' : 'Paiement sécurisé via Stripe'}
+              </div>
+            </>
+          )}
 
           {product.videoUrl && (
-            <button className="btn" style={{ width: '100%' }}>
+            <a href={product.videoUrl} target="_blank" rel="noopener noreferrer" className="ai-btn" style={{ width: '100%' }}>
               ▶ {lang === 'en' ? 'Watch Demo' : 'Voir la démo'}
-            </button>
+            </a>
           )}
         </div>
       </div>
 
-      <div style={{ 
-        background: 'rgba(42, 42, 62, 0.6)',
-        border: '1px solid var(--border)',
-        borderRadius: '12px',
-        padding: '2rem',
-        marginBottom: '2rem'
-      }}>
-        <h2 style={{ marginBottom: '1.5rem' }}>
-          {lang === 'en' ? "What's included" : "Ce qui est inclus"}
+      <div className="ai-card" style={{ padding: '2rem', gap: '1.25rem' }}>
+        <h2 className="ai-section-title" style={{ marginBottom: 0 }}>
+          {lang === 'en' ? "What's included" : 'Ce qui est inclus'}
         </h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
           {product.featuresTbd ? (
-            <span className="price-tbd" style={{ fontSize: '1.4rem', fontFamily: 'var(--font-display)' }} title="To be determined">TBD</span>
-          ) : features.map((feature, i) => (
-            <div key={i} style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-              <div style={{ color: 'var(--primary)', fontSize: '1.2rem' }}>✓</div>
-              <div>{feature}</div>
-            </div>
-          ))}
+            <span className="price-tag price-tbd" style={{ fontSize: '1.4rem' }} title="To be determined">TBD</span>
+          ) : (
+            features.map((feature, i) => (
+              <div key={i} style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start', color: 'var(--text-secondary)' }}>
+                <div style={{ color: 'var(--accent)', fontWeight: 700 }}>—</div>
+                <div>{feature}</div>
+              </div>
+            ))
+          )}
         </div>
       </div>
 
-      <div style={{
-        background: 'rgba(42, 42, 62, 0.6)',
-        border: '1px solid var(--border)',
-        borderRadius: '12px',
-        padding: '2rem'
-      }}>
-        <h2 style={{ marginBottom: '1.5rem' }}>
+      <div className="ai-card" style={{ padding: '2rem', gap: '1.25rem' }}>
+        <h2 className="ai-section-title" style={{ marginBottom: 0 }}>
           {lang === 'en' ? 'Technical specs' : 'Spécifications techniques'}
         </h2>
-        
+
         <div style={{ display: 'grid', gap: '1rem' }}>
           <div>
-            <strong style={{ color: 'var(--primary)' }}>
+            <strong style={{ color: 'var(--accent)' }}>
               {lang === 'en' ? 'Download size:' : 'Taille du téléchargement :'}
             </strong>{' '}
             {product.downloadSize}
           </div>
-          
+
           <div>
-            <strong style={{ color: 'var(--primary)' }}>
+            <strong style={{ color: 'var(--accent)' }}>
               {lang === 'en' ? 'Compatibility:' : 'Compatibilité :'}
             </strong>
-            <div style={{ marginTop: '0.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+            <div style={{ marginTop: '0.65rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
               {product.compatibility.map((comp, i) => (
-                <span key={i} style={{
-                  padding: '0.3rem 0.8rem',
-                  background: 'rgba(0, 150, 255, 0.1)',
-                  border: '1px solid var(--primary)',
-                  borderRadius: '20px',
-                  fontSize: '0.85rem'
-                }}>
+                <span key={i} className="ai-tag ai-tag--accent">
                   {comp}
                 </span>
               ))}
